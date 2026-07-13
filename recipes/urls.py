@@ -14,8 +14,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+from django.contrib import admin
 from django.urls import path
+from calculator import views
 
 urlpatterns = [
-    # здесь зарегистрируйте вашу view-функцию
+    path('admin/', admin.site.urls),
+    path('', views.index, name='index'),  # Главная страница
+    path('<str:dish_name>/', views.recipe_view, name='recipe'),  # Универсальный маршрут для всех рецептов
 ]
