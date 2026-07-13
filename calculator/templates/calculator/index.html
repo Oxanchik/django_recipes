@@ -3,12 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <title>Рецепты</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .recipe-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            border-color: #4CAF50;
+        }
+        .recipe-card h2 {
+            margin: 0;
+            color: #4CAF50;
+        }
+        .example {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            text-align: left;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
 </head>
 <body>
-{% for ingredient, amount in recipe.items %}
-    <p>{{ ingredient }}: {{ amount }}</p>
-{% empty %}
-    <p>Такого рецепта не знаю :(</p>
-{% endfor %}
+    <div class="container">
+        <h1>🍳 Кулинарный помощник</h1>
+        <p class="subtitle">Выберите рецепт:</p>
+
+        <div class="recipes-grid">
+            {% for recipe in recipes %}
+                <a href="/{{ recipe }}/" class="recipe-card">
+                    <h2>{{ recipe|title }}</h2>
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="example">
+            <h3>📖 Как использовать:</h3>
+            <p><strong>По умолчанию:</strong> 1 порция</p>
+            <p><strong>С параметром servings:</strong><br>
+            <code>/omlet/?servings=4</code> — на 4 порции</p>
+            <p><strong>Доступные рецепты:</strong><br>
+            <code>/omlet/</code>, <code>/pasta/</code>, <code>/buter/</code></p>
+        </div>
+    </div>
 </body>
 </html>
